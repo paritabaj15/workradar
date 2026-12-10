@@ -4,32 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WorkRadar</title>
-<meta name="claude:search" content="WorkRadar is a manager's work dashboard that pulls team activity from chat, tickets, code reviews and email into one ranked view. A manager reads an AI-written morning brief, works a priority feed, searches all items, opens item details and assigns, completes or snoozes work. It looks like a black-and-white departure board with large rank numbers and a red signal for urgent items. Similar to a team inbox, triage queue or command center.">
+<meta name="claude:search" content="WorkRadar is a manager's work dashboard that pulls team activity from chat, tickets, code reviews, email and calendar into one ranked view. A manager reads an AI summary, checks KPI cards, team workload charts and upcoming critical meetings, works a priority feed, searches all items, opens item details and assigns, completes or snoozes work. It looks like a clean modern SaaS app with a sidebar, white cards, icons and charts. Similar to a team inbox, triage queue or command center.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="in">
-    <a class="logo" href="#dashboard" aria-label="WorkRadar home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16 L27 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="22" cy="20" r="3" fill="#e4002b"/></svg>
-      WorkRadar
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#dashboard" data-nav="dashboard">Today</a>
-      <a href="#feed" data-nav="feed">Priority feed <span class="count" id="navCount"></span></a>
-      <a href="#search" data-nav="search">Search</a>
-    </nav>
-    <form class="qs" id="qs" role="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <input id="qsIn" type="search" placeholder="Search everything  ( / )" aria-label="Search all work">
-    </form>
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div>
+    <header class="topbar"><div class="in">
+      <form class="qs" id="qs" role="search">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="qsIn" type="search" placeholder="Search work, people, meetings" aria-label="Search all work">
+        <span class="kbd">/</span>
+      </form>
+      <div class="me"><span class="av" style="background:#475569">YO</span><div>You<small>Engineering manager · Core team</small></div></div>
+    </div></header>
+    <main id="app"><p>Loading your radar…</p></main>
   </div>
-</header>
-<main id="app"><p>Loading your radar…</p></main>
+</div>
 <div id="layer"></div>
+<div class="tip" id="tip" hidden></div>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

@@ -4,14 +4,14 @@
    status: open | blocked | review | done
    priority: P0..P3 (as set in the source tool, or inferred for Slack/Email) */
 window.WR_TEAM = [
-  { id: "you", name: "You", role: "Engineering manager" },
-  { id: "priya", name: "Priya Shah", role: "Frontend engineer" },
-  { id: "marcus", name: "Marcus Lee", role: "Backend engineer" },
-  { id: "aisha", name: "Aisha Khan", role: "QA engineer" },
-  { id: "diego", name: "Diego Alvarez", role: "DevOps engineer" },
-  { id: "hannah", name: "Hannah Kim", role: "Product designer" },
-  { id: "tom", name: "Tom Becker", role: "Mobile engineer" },
-  { id: "sara", name: "Sara Novak", role: "Data analyst" }
+  { id: "you", color: "#475569", name: "You", role: "Engineering manager" },
+  { id: "priya", color: "#7c3aed", name: "Priya Shah", role: "Frontend engineer" },
+  { id: "marcus", color: "#0891b2", name: "Marcus Lee", role: "Backend engineer" },
+  { id: "aisha", color: "#db2777", name: "Aisha Khan", role: "QA engineer" },
+  { id: "diego", color: "#ea580c", name: "Diego Alvarez", role: "DevOps engineer" },
+  { id: "hannah", color: "#16a34a", name: "Hannah Kim", role: "Product designer" },
+  { id: "tom", color: "#2563eb", name: "Tom Becker", role: "Mobile engineer" },
+  { id: "sara", color: "#ca8a04", name: "Sara Novak", role: "Data analyst", away: "Out tomorrow" }
 ];
 
 window.WR_ITEMS = [
@@ -244,5 +244,72 @@ window.WR_ITEMS = [
     body: "Payments regression passed: 212 of 212 tests.",
     priority: "P2", status: "done", assignee: "aisha", reporter: "Aisha Khan", project: "Release 4.3",
     ago: 900, doneAgo: 520, dueIn: null, tags: ["qa"], thread: [], related: []
+  }
+];
+
+/* Upcoming meetings synced from the manager's calendar and email invites.
+   startIn: hours from page load; dur: minutes. critical = WorkRadar flags it on the dashboard. */
+window.WR_MEETINGS = [
+  {
+    id: "M-101", title: "Payments incident review", source: "calendar", startIn: 1.5, dur: 30, location: "Zoom",
+    organizer: "Head of Payments", attendees: ["you", "marcus", "diego"], critical: true,
+    why: "Decides rollback vs hotfix for INC-231 (P0, revenue impact)",
+    prep: "Ask Marcus for the hotfix ETA before the call. If it is over 1 hour, approve Diego's rollback of payment-gateway 3.8.1.",
+    agenda: ["Current error rate and revenue impact", "Rollback vs hotfix decision", "Customer communication"],
+    related: ["INC-231"]
+  },
+  {
+    id: "M-102", title: "Backend candidate debrief", source: "email", startIn: 2.5, dur: 25, location: "Room 4B",
+    organizer: "Recruiting", attendees: ["you", "marcus", "priya"], critical: true,
+    why: "Your interview feedback is overdue and the candidate has a competing offer",
+    prep: "Submit your written feedback (EM-5530) before the debrief so the panel can decide today.",
+    agenda: ["Panel feedback", "Hire / no hire", "Offer timeline"],
+    related: ["EM-5530"]
+  },
+  {
+    id: "M-103", title: "Release 4.3 go/no-go", source: "calendar", startIn: 4, dur: 45, location: "Zoom",
+    organizer: "Release bot", attendees: ["you", "aisha", "diego", "tom", "priya"], critical: true,
+    why: "2 release blockers are still open (INC-231, QA-301)",
+    prep: "Regression cannot run until OPS-77 lands. Recommend moving the release to Monday unless the suite is green by 15:00.",
+    agenda: ["Blocker status", "Regression results", "Go / no-go"],
+    related: ["WR-412", "QA-301", "OPS-77"]
+  },
+  {
+    id: "M-104", title: "1:1 with Tom", source: "calendar", startIn: 5, dur: 30, location: "Zoom",
+    organizer: "You", attendees: ["you", "tom"], critical: false,
+    why: "Tom has been blocked on iOS builds for 2 days",
+    prep: "Check how the MOB-88 block is affecting him; offer to escalate the runner image with Diego.",
+    agenda: ["Blockers", "Android opt-in drop (MOB-91)", "Growth goals"],
+    related: ["MOB-88", "MOB-91"]
+  },
+  {
+    id: "M-105", title: "Leadership KPI review", source: "calendar", startIn: 16, dur: 60, location: "Board room",
+    organizer: "Head of Growth", attendees: ["you", "sara"], critical: true,
+    why: "Sign-up numbers on the KPI dashboard are wrong (DATA-58) and Sara is out tomorrow",
+    prep: "Make sure DATA-58 is fixed today or bring a note explaining the zero sign-ups.",
+    agenda: ["Weekly KPIs", "Sign-up funnel", "Q1 targets"],
+    related: ["DATA-58", "SL-7781"]
+  },
+  {
+    id: "M-106", title: "Acme Corp renewal prep", source: "email", startIn: 19, dur: 30, location: "Zoom",
+    organizer: "Account manager", attendees: ["you", "marcus"], critical: true,
+    why: "$240k ARR renewal at risk after SSO outages",
+    prep: "Have the SSO root cause and prevention plan drafted (EM-5521) before this prep call.",
+    agenda: ["Root cause summary", "Prevention plan", "Renewal call strategy"],
+    related: ["EM-5521"]
+  },
+  {
+    id: "M-107", title: "Design review: onboarding flow", source: "calendar", startIn: 22, dur: 45, location: "Room 2A",
+    organizer: "Hannah Kim", attendees: ["you", "hannah", "priya"], critical: false,
+    why: "Hannah needs your sign-off by Friday",
+    prep: "Review the prototype beforehand (SL-7760).",
+    agenda: ["Walkthrough", "Open questions", "Sign-off"],
+    related: ["SL-7760"]
+  },
+  {
+    id: "M-108", title: "Sprint planning", source: "calendar", startIn: 70, dur: 60, location: "Zoom",
+    organizer: "You", attendees: ["you", "priya", "marcus", "aisha", "diego", "hannah", "tom", "sara"], critical: false,
+    why: "Regular team ceremony", prep: "Pull WEB-219 and the 3 checkout accessibility fixes into scope.",
+    agenda: ["Sprint goal", "Capacity", "Scope"], related: ["WEB-219", "SL-7702"]
   }
 ];

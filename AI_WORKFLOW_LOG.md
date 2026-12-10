@@ -34,7 +34,22 @@ Raw notes for the AI Workflow document. Keep adding to the "Manual changes" sect
 
 ## Manual changes by Pari
 
-_(Fill in: anything you changed yourself, e.g. copy, data, scoring weights, design.)_
+### Round 1 design review (Pari's feedback on v1, 10 Dec)
+
+Pari reviewed the first build and asked for these changes. Claude then made them in v2.
+
+1. "The UI looks more like a newspaper and is cluttered." → Redesigned as a modern SaaS app: left sidebar, card grid, Inter font, soft grey canvas, one blue brand colour. Red, amber and green are used only for status. Rows are compact, with icon buttons in place of text buttons, and long explanations moved to the detail page.
+2. "No charts or icons." → Added line icons everywhere (nav, KPIs, summary sections, sources, actions). Added two charts: a Team workload stacked bar chart and an Open work by source donut, both with legends and hover tooltips.
+3. "KPI names should be simpler." → Renamed them to Immediate Actions Required, Blocked Team Members, Completed Today and Open Work Items.
+4. "Show the number of team members, current workload and recent team activity." → Added a Team workload card on the dashboard (7 members, avatars, workload chart) and a "What happened today" activity feed with filters (All, Completed, Comments, New items). Also added a Team page with a status per member (Blocked, Busy, Available, Out tomorrow).
+5. "Critical upcoming meetings synced from email and calendar." → Added Calendar as a fifth source with 8 mock meetings from calendar events and email invites. Added a Critical meetings card on the dashboard, a Meetings page and a meeting detail page with an AI prep note, agenda, attendees and linked work items. Critical meetings also feed the AI summary and add +6 to the priority score of the items they discuss.
+
+_(Add any further changes you make yourself here.)_
+
+## Key trade-offs (v2 additions)
+
+- **Hand-drawn SVG/HTML charts instead of a chart library.** This keeps the app dependency-free and tiny. The chart colours follow a colour-blind-safe categorical palette, and legends plus tooltips mean colour is never the only cue.
+- **Meetings are linked to work, not just listed.** A meeting is "critical" only when it touches urgent items, so the calendar adds signal instead of noise.
 
 ## Key trade-offs
 
